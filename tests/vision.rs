@@ -4,7 +4,10 @@ use plato_vision_jepa::*;
 fn test_compute_frame_diff_identical() {
     let h = [128u8; 256];
     let diff = compute_frame_diff(&h, &h);
-    assert!(diff < 1e-10, "identical histograms should have ~0 diff, got {diff}");
+    assert!(
+        diff < 1e-10,
+        "identical histograms should have ~0 diff, got {diff}"
+    );
 }
 
 #[test]
@@ -14,7 +17,10 @@ fn test_compute_frame_diff_maximal() {
     h1[0] = 255;
     h2[255] = 255;
     let diff = compute_frame_diff(&h1, &h2);
-    assert!(diff > 0.9, "maximally different histograms should be near 1.0, got {diff}");
+    assert!(
+        diff > 0.9,
+        "maximally different histograms should be near 1.0, got {diff}"
+    );
 }
 
 #[test]
@@ -138,7 +144,10 @@ fn test_deadband_no_change() {
     let mut db = VisionDeadband::new(0.05);
     let h = [128u8; 256];
     assert!(db.should_process(&h));
-    assert!(!db.should_process(&h), "identical frame should not reprocess");
+    assert!(
+        !db.should_process(&h),
+        "identical frame should not reprocess"
+    );
 }
 
 #[test]
